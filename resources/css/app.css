@@ -1,0 +1,177 @@
+/* Force recompile */
+@import url('https://fonts.googleapis.com/css2?family=Akatab&family=Instrument+Sans:wght@400;700&family=Istok+Web:wght@400;700&display=swap');
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --theme-primary: #FFFFFF;
+    --theme-secondary: #F3F4F6;
+    --theme-text: #1F2937;
+    --theme-text-light: #6B7280;
+    --theme-text-dark: #000000;
+    --theme-accent: #3B82F6;
+    --theme-accent-light: #BFDBFE;
+    --theme-accent-dark: #1D4ED8;
+}
+
+[data-theme="light-red"] {
+    --theme-primary: #FFFFFF;
+    --theme-secondary: #FEE2E2;
+    --theme-text: #1F2937;
+    --theme-text-light: #6B7280;
+    --theme-text-dark: #000000;
+    --theme-accent: #EF4444;
+    --theme-accent-light: #FCA5A5;
+    --theme-accent-dark: #DC2626;
+}
+
+[data-theme="light-blue"] {
+    --theme-primary: #FFFFFF;
+    --theme-secondary: #DBEAFE;
+    --theme-text: #1F2937;
+    --theme-text-light: #6B7280;
+    --theme-text-dark: #000000;
+    --theme-accent: #3B82F6;
+    --theme-accent-light: #BFDBFE;
+    --theme-accent-dark: #1D4ED8;
+}
+
+[data-theme="light-dark-blue"] {
+    --theme-primary: #FFFFFF;
+    --theme-secondary: #DBEAFE;
+    --theme-text: #1F2937;
+    --theme-text-light: #6B7280;
+    --theme-text-dark: #000000;
+    --theme-accent: #1D4ED8;
+    --theme-accent-light: #93C5FD;
+    --theme-accent-dark: #1E40AF;
+}
+
+.dark {
+    --theme-primary: #000000; /* Black */
+    --theme-secondary: #1a1a1a; /* Very Dark Gray */
+    --theme-text: #edf2f7;         /* Gray-100 */
+    --theme-text-light: #a0aec0;   /* Gray-400 */
+    --theme-text-dark: #e2e8f0;    /* Gray-200 */
+    --theme-accent: #3B82F6;       /* Blue-500 */
+    --theme-accent-light: #2563EB; /* Blue-600 */
+    --theme-accent-dark: #1D4ED8;  /* Blue-700 */
+    --card-bg: #1a1a1a;           /* Very Dark Gray untuk kartu */
+    --border-color: #374151;      /* Gray-700 untuk border */
+}
+
+.dark[data-theme="dark-red"] {
+    --theme-primary: #4a5568;
+    --theme-secondary: #2d3748;
+    --theme-text: #edf2f7;
+    --theme-text-light: #a0aec0;
+    --theme-text-dark: #e2e8f0;
+    --theme-accent: #6b7280; /* Gray-500 */
+    --theme-accent-light: #718096;
+    --theme-accent-dark: #5a626e;
+}
+
+.dark[data-theme="dark-blue"] {
+    --theme-primary: #4a5568;
+    --theme-secondary: #2d3748;
+    --theme-text: #edf2f7;
+    --theme-text-light: #a0aec0;
+    --theme-text-dark: #e2e8f0;
+    --theme-accent: #6b7280; /* Gray-500 */
+    --theme-accent-light: #718096;
+    --theme-accent-dark: #5a626e;
+}
+
+.dark[data-theme="dark-dark-blue"] {
+    --theme-primary: #4a5568;
+    --theme-secondary: #2d3748;
+    --theme-text: #edf2f7;
+    --theme-text-light: #a0aec0;
+    --theme-text-dark: #e2e8f0;
+    --theme-accent: #6b7280; /* Gray-500 */
+    --theme-accent-light: #718096;
+    --theme-accent-dark: #5a626e;
+}
+
+@layer base {
+    html {
+        box-sizing: border-box;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: inherit;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        @apply bg-gray-50 text-zinc-800 dark:bg-gray-900 dark:text-zinc-200 transition-colors duration-300;
+    }
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover,
+input[type="number"]:hover,
+textarea:hover {
+    border-color: #a0aec0;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+input[type="password"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-in-out;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease-in-out;
+}
+
+header {
+    background-color: var(--theme-primary) !important;
+    z-index: 9999 !important;
+}
+
+/* === TAMBAHKAN KODE DI BAWAH INI === */
+
+/* Menghilangkan panah/caret dari semua komponen dropdown */
+[data-flux-dropdown-button]::after {
+    display: none !important;
+}
