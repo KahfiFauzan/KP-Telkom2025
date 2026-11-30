@@ -1,124 +1,35 @@
-KPTELKOM
+# KP Telkom 2025 — Fallout & Pelurusan
 
-Ini adalah proyek Laravel yang dikembangkan untuk mengelola laporan fallout dan pelurusan di lingkungan Telkom. Proyek ini menggunakan Livewire untuk antarmuka pengguna yang dinamis dan Spatie/Laravel-Permission untuk manajemen peran dan izin.
+Internship-related Laravel application for managing fallout and pelurusan reports, with role-based administrative screens and Telegram bot integration.
 
-## Fitur
+## Main modules
+- Fallout and pelurusan reporting
+- Order type and report status management
+- User roles with Spatie Laravel Permission
+- Livewire interface and Telegram Bot API integration
 
-*   **Manajemen Laporan Fallout**: Melacak dan mengelola laporan fallout.
-*   **Manajemen Laporan Pelurusan**: Melacak dan mengelola laporan pelurusan.
-*   **Manajemen Pengguna HD Daman**: Pembuatan akun pengguna otomatis untuk setiap HD Daman, dengan email dan kata sandi yang dibuat secara otomatis berdasarkan nama dan tanggal lahir mereka.
-*   **Manajemen Tipe Order**: Mengelola berbagai tipe order yang terkait dengan laporan.
-*   **Manajemen Status Fallout**: Mengelola status yang berbeda untuk laporan fallout.
-*   **Integrasi Telegram Bot**: Pengguna dapat berinteraksi dengan sistem melalui bot Telegram untuk membuat laporan dan menerima notifikasi.
-*   **Manajemen Peran dan Izin**: Menggunakan Spatie/Laravel-Permission untuk mengelola peran pengguna (misalnya, `super-admin`, `hd-daman`).
+**Context:** Internship project work began in 2025; the GitHub upload date is not necessarily the original development date. This is not an official production Telkom service.
 
-## Instalasi
+## Stack
+Laravel, PHP, MySQL, Livewire, Blade, Spatie Laravel Permission, Node.js/Vite, Telegram Bot API.
 
-Ikuti langkah-langkah ini untuk menginstal dan menjalankan proyek secara lokal:
-
-1.  **Kloning repositori:**
-    ```bash
-    git clone https://github.com/your-username/kptelkom.git
-    cd kptelkom
-    ```
-
-2.  **Instal dependensi Composer:**
-    ```bash
-    composer install
-    ```
-
-3.  **Instal dependensi Node.js:**
-    ```bash
-    npm install
-    ```
-
-4.  **Buat file `.env`:**
-    ```bash
-    cp .env.example .env
-    ```
-
-5.  **Buat kunci aplikasi:**
-    ```bash
-    php artisan key:generate
-    ```
-
-6.  **Konfigurasi database:**
-    Edit file `.env` dan atur kredensial database Anda:
-    ```
-    DB_CONNECTION=mysql
-    DB_HOST=127.0.0.1
-    DB_PORT=3306
-    DB_DATABASE=kptelkom
-    DB_USERNAME=root
-    DB_PASSWORD=
-    ```
-
-7.  **Jalankan migrasi database dan seeder:**
-    ```bash
-    php artisan migrate --seed
-    ```
-
-8.  **Jalankan server pengembangan:**
-    ```bash
-    php artisan serve
-    ```
-
-9.  **Jalankan Vite untuk aset:**
-    ```bash
-    npm run dev
-    ```
-
-    Proyek sekarang akan berjalan di `http://127.0.0.1:8000`.
-
-## Penggunaan
-
-### Peran Pengguna
-
-Proyek ini mendefinisikan peran-peran berikut:
-
-*   **`super-admin`**: Memiliki akses penuh ke semua fitur, termasuk manajemen pengguna, tipe order, dan status fallout.
-*   **`hd-daman`**: Peran default untuk pengguna yang dibuat melalui bot Telegram atau panel admin. Memiliki akses terbatas untuk membuat dan melihat laporan mereka sendiri.
-
-### Login Pengguna HD Daman
-
-Ketika HD Daman baru dibuat melalui panel admin, akun pengguna yang sesuai akan dibuat secara otomatis:
-
-*   **Email**: Berasal dari nama HD Daman (misalnya, "Daman A" menjadi `damana@tif.com`).
-*   **Kata Sandi**: Berasal dari tanggal lahir HD Daman dalam format `YYMMDD` (misalnya, 30-07-2003 menjadi `030730`).
-
-Pengguna HD Daman dapat login menggunakan email dan kata sandi yang dibuat secara otomatis ini.
-
-### Integrasi Telegram Bot
-
-Untuk mengaktifkan integrasi Telegram Bot, Anda perlu mengatur token bot Anda di file `.env`:
-
-```
-TELEGRAM_BOT_TOKEN=YOUR_BOT_TOKEN
-```
-
-Kemudian, atur webhook bot Anda:
-
+## Run locally
 ```bash
-php artisan telegram:set-webhook
+git clone https://github.com/KahfiFauzan/KP-Telkom2025.git
+cd KP-Telkom2025
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 ```
+Configure the database in `.env`, review any seeders, and run:
+```bash
+php artisan migrate
+php artisan serve
+```
+Run `npm run dev` separately. Telegram integration requires a private `TELEGRAM_BOT_TOKEN` configuration.
 
-Pengguna dapat memulai interaksi dengan bot dengan mengirim perintah `/start`.
+## Security
+Development account provisioning must not be used as production authentication. Avoid predictable passwords and never commit real internal reporting data, customer records, tokens, or credentials.
 
-## Struktur Proyek
-
-*   `app/Models`: Model Eloquent untuk database.
-*   `app/Livewire`: Komponen Livewire untuk antarmuka pengguna yang dinamis.
-*   `app/Http/Controllers`: Pengontrol untuk menangani permintaan HTTP.
-*   `app/Console/Commands`: Perintah Artisan kustom, termasuk perintah untuk mengatur webhook Telegram dan mengirim notifikasi.
-*   `database/migrations`: Migrasi database.
-*   `database/seeders`: Seeder database untuk data awal.
-*   `resources/views`: File template Blade dan komponen Livewire.
-*   `routes`: Definisi rute web dan API.
-
-## Kontribusi
-
-Silakan baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk detail tentang proses kami untuk mengirimkan pull request kepada kami.
-
-## Lisensi
-
-Proyek ini dilisensikan di bawah Lisensi MIT - lihat file [LICENSE.md](LICENSE.md) untuk detailnya.
+[Portfolio](https://kahfifauzan.github.io/)
