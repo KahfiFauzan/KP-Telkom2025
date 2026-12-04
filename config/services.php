@@ -14,6 +14,14 @@ return [
     |
     */
 
+    'telegram' => [
+        'webhook_secret' => env('TELEGRAM_WEBHOOK_SECRET'),
+    ],
+
+    'internal_scheduler' => [
+        'token' => env('INTERNAL_SCHEDULER_TOKEN'),
+    ],
+
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],
