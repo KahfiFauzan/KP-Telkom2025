@@ -14,6 +14,15 @@ class TelegramController extends Controller
      */
     public function handle(Request $request)
     {
+        $secret = config('services.telegram.webhook_secret');
+        $provided = $request->header('X-Telegram-Bot-Api-Secret-Token', '');
+
+        abort_unless(
+            is_string($secret) && $secret !== '' &&
+            is_string($provided) && hash_equals($secret, $provided),
+            403
+        );
+
         $update = Telegram::getWebhookUpdate();
         Log::info('Webhook received and dispatching job.', ['update_id' => $update->updateId]);
 

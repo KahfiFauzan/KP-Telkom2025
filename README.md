@@ -33,3 +33,18 @@ Run `npm run dev` separately. Telegram integration requires a private `TELEGRAM_
 Development account provisioning must not be used as production authentication. Avoid predictable passwords and never commit real internal reporting data, customer records, tokens, or credentials.
 
 [Portfolio](https://kahfifauzan.github.io/)
+
+## Protected bot endpoints (security hardening branch)
+
+Set two long random secrets in your server's private `.env`:
+
+```dotenv
+TELEGRAM_WEBHOOK_SECRET=
+INTERNAL_SCHEDULER_TOKEN=
+```
+
+Configure Telegram's `setWebhook` API using `secret_token` equal to `TELEGRAM_WEBHOOK_SECRET`, then run `php artisan config:clear`. Without this matching value Telegram webhook calls are denied (HTTP 403). Do not put a live secret in GitHub.
+
+External cron requests now use `POST /bot/check-unassigned` and `POST /bot/check-uncompleted` with the `X-Scheduler-Token` request header matching `INTERNAL_SCHEDULER_TOKEN`. Old unauthenticated GET triggers are intentionally disabled. Update any scheduler before deploying; use HTTPS. If there is no external scheduler, prefer protected internal Laravel scheduling instead.
+
+These changes are proposed in a review branch, not automatically deployed. Test Telegram delivery and scheduler behavior in staging before merging.

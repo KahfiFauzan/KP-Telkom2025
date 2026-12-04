@@ -51,18 +51,28 @@ Route::middleware(['auth', 'role:super-admin'])->group(function () {
 });
 
 // Webhook for checking unassigned fallout reports
-Route::get('/bot/check-unassigned', function () {
+Route::post('/bot/check-unassigned', function (\Illuminate\Http\Request $request) {
+    $expected = config('services.internal_scheduler.token');
+    $provided = $request->header('X-Scheduler-Token', '');
+
+    abort_unless(is_string($expected) && $expected !== '' && is_string($provided) && hash_equals($expected, $provided), 403);
+
     Artisan::call('app:check-unassigned-fallout-reports');
 
     return response('Unassigned reports checked.', 200);
-});
+})->middleware('throttle:6,1');
 
 // Webhook for checking uncompleted fallout reports
-Route::get('/bot/check-uncompleted', function () {
+Route::post('/bot/check-uncompleted', function (\Illuminate\Http\Request $request) {
+    $expected = config('services.internal_scheduler.token');
+    $provided = $request->header('X-Scheduler-Token', '');
+
+    abort_unless(is_string($expected) && $expected !== '' && is_string($provided) && hash_equals($expected, $provided), 403);
+
     Artisan::call('app:check-uncompleted-fallout-reports');
 
     return response('Uncompleted reports checked.', 200);
-});
+})->middleware('throttle:6,1');
 
 // ▼▼▼ PENYESUAIAN RUTE OTENTIKASI ▼▼▼
 
