@@ -55,49 +55,55 @@
 }
 
 .dark {
-    --theme-primary: #000000; /* Black */
-    --theme-secondary: #1a1a1a; /* Very Dark Gray */
+    --theme-primary: #0B1930; /* Deep navy */
+    --theme-secondary: #14243D; /* Navy surface */
     --theme-text: #edf2f7;         /* Gray-100 */
     --theme-text-light: #a0aec0;   /* Gray-400 */
     --theme-text-dark: #e2e8f0;    /* Gray-200 */
     --theme-accent: #3B82F6;       /* Blue-500 */
     --theme-accent-light: #2563EB; /* Blue-600 */
     --theme-accent-dark: #1D4ED8;  /* Blue-700 */
-    --card-bg: #1a1a1a;           /* Very Dark Gray untuk kartu */
+    --card-bg: #162943;           /* Navy card surface */
     --border-color: #374151;      /* Gray-700 untuk border */
 }
 
 .dark[data-theme="dark-red"] {
-    --theme-primary: #4a5568;
-    --theme-secondary: #2d3748;
-    --theme-text: #edf2f7;
-    --theme-text-light: #a0aec0;
-    --theme-text-dark: #e2e8f0;
-    --theme-accent: #6b7280; /* Gray-500 */
-    --theme-accent-light: #718096;
-    --theme-accent-dark: #5a626e;
+    --theme-primary: #0B1930;
+    --theme-secondary: #14243D;
+    --theme-text: #EDF4FF;
+    --theme-text-light: #B2C1D8;
+    --theme-text-dark: #FFFFFF;
+    --theme-accent: #EF7070;
+    --theme-accent-light: #93C5FD;
+    --theme-accent-dark: #1D4ED8;
+    --card-bg: #162943;
+    --border-color: #304967;
 }
 
 .dark[data-theme="dark-blue"] {
-    --theme-primary: #4a5568;
-    --theme-secondary: #2d3748;
-    --theme-text: #edf2f7;
-    --theme-text-light: #a0aec0;
-    --theme-text-dark: #e2e8f0;
-    --theme-accent: #6b7280; /* Gray-500 */
-    --theme-accent-light: #718096;
-    --theme-accent-dark: #5a626e;
+    --theme-primary: #0B1930;
+    --theme-secondary: #14243D;
+    --theme-text: #EDF4FF;
+    --theme-text-light: #B2C1D8;
+    --theme-text-dark: #FFFFFF;
+    --theme-accent: #60A5FA;
+    --theme-accent-light: #93C5FD;
+    --theme-accent-dark: #1D4ED8;
+    --card-bg: #162943;
+    --border-color: #304967;
 }
 
 .dark[data-theme="dark-dark-blue"] {
-    --theme-primary: #4a5568;
-    --theme-secondary: #2d3748;
-    --theme-text: #edf2f7;
-    --theme-text-light: #a0aec0;
-    --theme-text-dark: #e2e8f0;
-    --theme-accent: #6b7280; /* Gray-500 */
-    --theme-accent-light: #718096;
-    --theme-accent-dark: #5a626e;
+    --theme-primary: #0B1930;
+    --theme-secondary: #14243D;
+    --theme-text: #EDF4FF;
+    --theme-text-light: #B2C1D8;
+    --theme-text-dark: #FFFFFF;
+    --theme-accent: #3B82F6;
+    --theme-accent-light: #93C5FD;
+    --theme-accent-dark: #1D4ED8;
+    --card-bg: #162943;
+    --border-color: #304967;
 }
 
 @layer base {
